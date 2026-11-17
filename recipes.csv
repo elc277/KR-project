@@ -1,0 +1,16 @@
+﻿recipe_id,recipe_name,ingredients,ingredient_list_complete
+R01,Beef lasagna,lasagna sheets (wheat; egg); beef; tomato; onion; garlic; mozzarella (milk); ricotta (milk; egg); olive oil; basil,true
+R02,Peanut noodles,wheat noodles (wheat); peanut butter (peanut); soy sauce (soybean; wheat); garlic; lime; chili,true
+R03,Tofu stir-fry,tofu (soybean); broccoli; bell pepper; rice; soy sauce (soybean; wheat); sesame seeds (sesame),true
+R04,Pesto pasta,wheat pasta (wheat); pesto (basil; olive oil; cashew; parmesan (milk)); cherry tomatoes,true
+R05,Hummus wrap,wheat flatbread (wheat); hummus (chickpeas; tahini (sesame); olive oil; lemon; garlic); lettuce; tomato,true
+R06,Falafel pita,chickpeas; onion; garlic; parsley; cumin; wheat pita (wheat); tahini sauce (sesame),true
+R07,Shakshuka,eggs (egg); tomatoes; bell pepper; onion; garlic; olive oil; paprika,true
+R08,Mushroom risotto,rice; mushrooms; onion; vegetable stock; butter (milk); parmesan (milk); olive oil,true
+R09,Lentil soup,lentils; carrot; onion; celery; tomatoes; vegetable stock; olive oil,true
+R10,Bean chili,kidney beans; tomatoes; onion; bell pepper; corn; chili; olive oil,true
+R11,Chickpea curry,chickpeas; coconut milk; tomato; onion; garlic; curry spices; rice,true
+R12,Vegetable pizza,wheat dough (wheat); tomato sauce (tomato; garlic); mozzarella (milk); mushrooms; bell pepper; olives,true
+R13,Chicken curry,chicken; yogurt (milk); tomato; onion; garlic; curry spices; rice,true
+R14,Salmon sandwich,salmon; wheat bread (wheat); cream cheese (milk); lettuce; lemon,true
+R15,Apple crumble,apples; wheat flour (wheat); butter (milk); sugar; cinnamon,true
