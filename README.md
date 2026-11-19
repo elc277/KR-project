@@ -20,7 +20,7 @@ Cross-contamination and medical safety guarantees are outside the project scope.
 
 ## Data
 
-`data/recipes.csv` contains the initial recipe test cases. Ingredient names in parentheses are subingredients of the preceding compound ingredient. The recipe lists are simplified project data, not full cooking instructions.
+`recipes.csv` contains the initial recipe test cases. Ingredient names in parentheses are subingredients of the preceding compound ingredient. The recipe lists are simplified project data, not full cooking instructions.
 
 ## Planned knowledge representations
 
