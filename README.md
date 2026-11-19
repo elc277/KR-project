@@ -2,7 +2,7 @@
 
 # Recipe Suitability Knowledge Base
 
-A course project comparing OWL and logic programming for reasoning about recipe ingredients, dietary restrictions, and modeled allergens.
+A course project comparing OWL and first-order logic for reasoning about recipe ingredients, dietary restrictions, and modeled allergens.
 
 ## Scope
 
@@ -25,7 +25,7 @@ Cross-contamination and medical safety guarantees are outside the project scope.
 ## Planned knowledge representations
 
 - OWL ontology
-- Logic-programming knowledge base
+- first-order logic knowledge base
 
 ## Initial sources
 
