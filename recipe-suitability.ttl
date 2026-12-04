@@ -1,0 +1,1281 @@
+@prefix : <http://example.org/recipe-suitability/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://example.org/recipe-suitability> a owl:Ontology .
+
+:AllergenContainingRecipe a owl:Class ;
+    rdfs:label "Allergen containing recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :containsAllergen ;
+                        owl:someValuesFrom :Allergen ] ) ] .
+
+:AllergenRestriction a owl:Class ;
+    rdfs:label "Restriction that excludes a modeled allergen" ;
+    rdfs:subClassOf :DietaryRestriction .
+
+:AnimalDerivedRecipe a owl:Class ;
+    rdfs:label "Animal animal-derived recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :hasComponent ;
+                        owl:someValuesFrom :AnimalDerivedIngredient ] ) ] .
+
+:CompatibleRecipe a owl:Class ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :CompleteRecipe [ a owl:Restriction ;
+                        owl:allValuesFrom owl:Nothing ;
+                        owl:onProperty :conflictsWith ] ) ] .
+
+:DairyContainingRecipe a owl:Class ;
+    rdfs:label "Dairy containing recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :hasComponent ;
+                        owl:someValuesFrom :DairyProduct ] ) ] .
+
+:EggContainingRecipe a owl:Class ;
+    rdfs:label "Egg containing recipe",
+        "EggContaining recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue :EggAllergen ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:EggFreeRecipe a owl:Class ;
+    rdfs:label "EggFree recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom [ a owl:Class ;
+                                owl:oneOf ( :MilkAllergen :PeanutAllergen :TreeNutAllergen :SoybeanAllergen :SesameAllergen ) ] ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:FishContainingRecipe a owl:Class ;
+    rdfs:label "Fish containing recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :hasComponent ;
+                        owl:someValuesFrom :Fish ] ) ] .
+
+:GlutenContainingRecipe a owl:Class ;
+    rdfs:label "Gluten containing recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :hasComponent ;
+                        owl:someValuesFrom :GlutenContainingIngredient ] ) ] .
+
+:GlutenFreeRecipe a owl:Class ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom :GlutenFreeIngredient ;
+                        owl:onProperty :hasComponent ] ) ] .
+
+:IncompatibleRecipe a owl:Class ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :conflictsWith ;
+                        owl:someValuesFrom :DietaryRestriction ] ) ] .
+
+:MeatContainingRecipe a owl:Class ;
+    rdfs:label "Meat containing recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:onProperty :hasComponent ;
+                        owl:someValuesFrom :Meat ] ) ] .
+
+:MilkContainingRecipe a owl:Class ;
+    rdfs:label "MilkContaining recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue :MilkAllergen ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:MilkFreeRecipe a owl:Class ;
+    rdfs:label "MilkFree recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom [ a owl:Class ;
+                                owl:oneOf ( :EggAllergen :PeanutAllergen :TreeNutAllergen :SoybeanAllergen :SesameAllergen ) ] ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:PeanutContainingRecipe a owl:Class ;
+    rdfs:label "PeanutContaining recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue :PeanutAllergen ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:SesameContainingRecipe a owl:Class ;
+    rdfs:label "SesameContaining recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue :SesameAllergen ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:SesameFreeRecipe a owl:Class ;
+    rdfs:label "SesameFree recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom [ a owl:Class ;
+                                owl:oneOf ( :EggAllergen :MilkAllergen :PeanutAllergen :TreeNutAllergen :SoybeanAllergen ) ] ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:SoybeanContainingRecipe a owl:Class ;
+    rdfs:label "SoybeanContaining recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue :SoybeanAllergen ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:SoybeanFreeRecipe a owl:Class ;
+    rdfs:label "SoybeanFree recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom [ a owl:Class ;
+                                owl:oneOf ( :EggAllergen :MilkAllergen :PeanutAllergen :TreeNutAllergen :SesameAllergen ) ] ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:TreeNutContainingRecipe a owl:Class ;
+    rdfs:label "TreeNutContaining recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue :TreeNutAllergen ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:TreeNutFreeRecipe a owl:Class ;
+    rdfs:label "TreeNutFree recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom [ a owl:Class ;
+                                owl:oneOf ( :EggAllergen :MilkAllergen :PeanutAllergen :SoybeanAllergen :SesameAllergen ) ] ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:UnknownSuitability a owl:Class ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom owl:Nothing ;
+                        owl:onProperty :conflictsWith ] [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:hasValue false ;
+                                    owl:onProperty :ingredientListComplete ] [ a owl:Restriction ;
+                                    owl:onProperty :hasComponent ;
+                                    owl:someValuesFrom [ a owl:Class ;
+                                            owl:intersectionOf ( :Ingredient [ a owl:Restriction ;
+                                                        owl:hasValue false ;
+                                                        owl:onProperty :compositionListComplete ] ) ] ] ) ] ) ] .
+
+:VeganAndPeanutFreeRecipe a owl:Class ;
+    rdfs:label "vegan and peanut-free recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :VeganRecipe :PeanutFreeRecipe ) ] .
+
+:VegetarianRecipe a owl:Class ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom :VegetarianPermittedIngredient ;
+                        owl:onProperty :hasComponent ] ) ] .
+
+:componentListComplete a owl:DatatypeProperty .
+
+:hasRestriction a owl:ObjectProperty ;
+    rdfs:domain :Diet ;
+    rdfs:range :DietaryRestriction .
+
+:CompleteRecipe a owl:Class ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty :ingredientListComplete ] [ a owl:Restriction ;
+                        owl:allValuesFrom :ComponentListCompleteIngredient ;
+                        owl:onProperty :hasComponent ] ) ] .
+
+:ComponentListCompleteIngredient a owl:Class ;
+    rdfs:label "Ingredient whose modeled sub-ingredient list is complete" ;
+    rdfs:subClassOf :Ingredient ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Ingredient [ a owl:Restriction ;
+                        owl:hasValue true ;
+                        owl:onProperty :compositionListComplete ] ) ] .
+
+:Egg a owl:Class ;
+    rdfs:subClassOf :Allergen .
+
+:GlutenFreeDiet a owl:Class ;
+    rdfs:subClassOf :Diet .
+
+:GlutenFreeDietProfile a :GlutenFreeDiet,
+        owl:NamedIndividual ;
+    rdfs:label "gluten-free diet profile" ;
+    :hasRestriction :GlutenRestriction .
+
+:Milk a owl:Class ;
+    rdfs:subClassOf :Allergen .
+
+:Peanut a owl:Class ;
+    rdfs:subClassOf :Allergen .
+
+:PeanutFreeRecipe a owl:Class ;
+    rdfs:label "PeanutFree recipe" ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom [ a owl:Class ;
+                                owl:oneOf ( :EggAllergen :MilkAllergen :TreeNutAllergen :SoybeanAllergen :SesameAllergen ) ] ;
+                        owl:onProperty :containsAllergen ] ) ] .
+
+:R01 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :EggRestriction :GlutenRestriction :MilkRestriction :VeganRestriction :VegetarianRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Basil :Beef :EggIngredient :Garlic :LasagnaSheets :MilkIngredient :Mozzarella :OliveOil :Onion :Ricotta :Tomato :Wheat ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :EggAllergen :MilkAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Beef lasagna" ;
+    :hasIngredient :Basil,
+        :Beef,
+        :Garlic,
+        :LasagnaSheets,
+        :Mozzarella,
+        :OliveOil,
+        :Onion,
+        :Ricotta,
+        :Tomato ;
+    :ingredientListComplete true .
+
+:R02 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Chili :Garlic :Lime :PeanutButter :PeanutIngredient :SoySauce :SoybeanIngredient :Wheat :WheatNoodles ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :PeanutAllergen :SoybeanAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :PeanutRestriction :SoybeanRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Peanut noodles" ;
+    :hasIngredient :Chili,
+        :Garlic,
+        :Lime,
+        :PeanutButter,
+        :SoySauce,
+        :WheatNoodles ;
+    :ingredientListComplete true .
+
+:R03 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :BellPepper :Broccoli :Rice :SesameIngredient :SesameSeeds :SoySauce :SoybeanIngredient :Tofu :Wheat ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :SesameRestriction :SoybeanRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :SesameAllergen :SoybeanAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Tofu stir-fry" ;
+    :hasIngredient :BellPepper,
+        :Broccoli,
+        :Rice,
+        :SesameSeeds,
+        :SoySauce,
+        :Tofu ;
+    :ingredientListComplete true .
+
+:R04 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkAllergen :TreeNutAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Basil :Cashew :CherryTomatoes :MilkIngredient :OliveOil :Parmesan :Pesto :Wheat :WheatPasta ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :MilkRestriction :TreeNutRestriction :VeganRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Pesto pasta" ;
+    :hasIngredient :CherryTomatoes,
+        :Pesto,
+        :WheatPasta ;
+    :ingredientListComplete true .
+
+:R05 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :SesameRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :SesameAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Chickpeas :Garlic :Hummus :Lemon :Lettuce :OliveOil :SesameIngredient :Tahini :Tomato :Wheat :WheatFlatbread ) ] ;
+            owl:onProperty :hasComponent ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Hummus wrap" ;
+    :hasIngredient :Hummus,
+        :Lettuce,
+        :Tomato,
+        :WheatFlatbread ;
+    :ingredientListComplete true .
+
+:R06 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Chickpeas :Cumin :Garlic :Onion :Parsley :SesameIngredient :TahiniSauce :Wheat :WheatPita ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :SesameAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :SesameRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Falafel pita" ;
+    :hasIngredient :Chickpeas,
+        :Cumin,
+        :Garlic,
+        :Onion,
+        :Parsley,
+        :TahiniSauce,
+        :WheatPita ;
+    :ingredientListComplete true .
+
+:R07 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :EggRestriction :VeganRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :EggAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :BellPepper :EggIngredient :Garlic :OliveOil :Onion :Paprika :Tomato ) ] ;
+            owl:onProperty :hasComponent ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Shakshuka" ;
+    :hasIngredient :BellPepper,
+        :EggIngredient,
+        :Garlic,
+        :OliveOil,
+        :Onion,
+        :Paprika,
+        :Tomato ;
+    :ingredientListComplete true .
+
+:R08 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Butter :MilkIngredient :Mushrooms :OliveOil :Onion :Parmesan :Rice :VegetableStock ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkRestriction :VeganRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Mushroom risotto" ;
+    :hasIngredient :Butter,
+        :Mushrooms,
+        :OliveOil,
+        :Onion,
+        :Parmesan,
+        :Rice,
+        :VegetableStock ;
+    :ingredientListComplete true .
+
+:R09 a [ a owl:Restriction ;
+            owl:allValuesFrom owl:Nothing ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Carrot :Celery :Lentils :OliveOil :Onion :Tomato :VegetableStock ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf [ ] ] ;
+            owl:onProperty :containsAllergen ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Lentil soup" ;
+    :hasIngredient :Carrot,
+        :Celery,
+        :Lentils,
+        :OliveOil,
+        :Onion,
+        :Tomato,
+        :VegetableStock ;
+    :ingredientListComplete true .
+
+:R10 a [ a owl:Restriction ;
+            owl:allValuesFrom owl:Nothing ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf [ ] ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :BellPepper :Chili :Corn :KidneyBeans :OliveOil :Onion :Tomato ) ] ;
+            owl:onProperty :hasComponent ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Bean chili" ;
+    :hasIngredient :BellPepper,
+        :Chili,
+        :Corn,
+        :KidneyBeans,
+        :OliveOil,
+        :Onion,
+        :Tomato ;
+    :ingredientListComplete true .
+
+:R11 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Chickpeas :CoconutMilk :CurrySpices :Garlic :Onion :Rice :Tomato ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom owl:Nothing ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf [ ] ] ;
+            owl:onProperty :containsAllergen ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Chickpea curry" ;
+    :hasIngredient :Chickpeas,
+        :CoconutMilk,
+        :CurrySpices,
+        :Garlic,
+        :Onion,
+        :Rice,
+        :Tomato ;
+    :ingredientListComplete true .
+
+:R12 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :BellPepper :Garlic :MilkIngredient :Mozzarella :Mushrooms :Olives :Tomato :TomatoSauce :Wheat :WheatDough ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :MilkRestriction :VeganRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Vegetable pizza" ;
+    :hasIngredient :BellPepper,
+        :Mozzarella,
+        :Mushrooms,
+        :Olives,
+        :TomatoSauce,
+        :WheatDough ;
+    :ingredientListComplete true .
+
+:R13 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Chicken :CurrySpices :Garlic :MilkIngredient :Onion :Rice :Tomato :Yogurt ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkRestriction :VeganRestriction :VegetarianRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Chicken curry" ;
+    :hasIngredient :Chicken,
+        :CurrySpices,
+        :Garlic,
+        :Onion,
+        :Rice,
+        :Tomato,
+        :Yogurt ;
+    :ingredientListComplete true .
+
+:R14 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :MilkRestriction :VeganRestriction :VegetarianRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :CreamCheese :Lemon :Lettuce :MilkIngredient :Salmon :Wheat :WheatBread ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Salmon sandwich" ;
+    :hasIngredient :CreamCheese,
+        :Lemon,
+        :Lettuce,
+        :Salmon,
+        :WheatBread ;
+    :ingredientListComplete true .
+
+:R15 a [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :Apples :Butter :Cinnamon :MilkIngredient :Sugar :Wheat :WheatFlour ) ] ;
+            owl:onProperty :hasComponent ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :MilkAllergen ) ] ;
+            owl:onProperty :containsAllergen ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom [ a owl:Class ;
+                    owl:oneOf ( :GlutenRestriction :MilkRestriction :VeganRestriction ) ] ;
+            owl:onProperty :conflictsWith ],
+        :Recipe,
+        owl:NamedIndividual ;
+    rdfs:label "Apple crumble" ;
+    :hasIngredient :Apples,
+        :Butter,
+        :Cinnamon,
+        :Sugar,
+        :WheatFlour ;
+    :ingredientListComplete true .
+
+:Sesame a owl:Class ;
+    rdfs:subClassOf :Allergen .
+
+:Soybean a owl:Class ;
+    rdfs:subClassOf :Allergen .
+
+:TreeNut a owl:Class ;
+    rdfs:subClassOf :Allergen .
+
+:VeganDiet a owl:Class ;
+    rdfs:subClassOf :Diet .
+
+:VeganDietProfile a :VeganDiet,
+        owl:NamedIndividual ;
+    rdfs:label "vegan diet profile" ;
+    :hasRestriction :VeganRestriction .
+
+:VeganRecipe a owl:Class ;
+    rdfs:subClassOf :Recipe ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( :Recipe [ a owl:Restriction ;
+                        owl:allValuesFrom :PlantDerivedIngredient ;
+                        owl:onProperty :hasComponent ] ) ] .
+
+:VegetarianDiet a owl:Class ;
+    rdfs:subClassOf :Diet .
+
+:VegetarianDietProfile a :VegetarianDiet,
+        owl:NamedIndividual ;
+    rdfs:label "vegetarian diet profile" ;
+    :hasRestriction :VegetarianRestriction .
+
+:VegetarianPermittedIngredient a owl:Class ;
+    rdfs:label "Ingredient allowed in this project’s vegetarian definition" ;
+    rdfs:subClassOf :Ingredient ;
+    owl:disjointWith :Fish,
+        :Meat ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( :PlantDerivedIngredient :DairyProduct :EggProduct [ a owl:Class ;
+                        owl:oneOf ( :Pesto :LasagnaSheets ) ] ) ] .
+
+:hasAllergen a owl:ObjectProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range :Allergen ;
+    rdfs:subPropertyOf :ingredientContainsAllergen .
+
+:isSubingredientOf a owl:ObjectProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range :Ingredient .
+
+:triggersRestriction a owl:ObjectProperty ;
+    rdfs:domain :Allergen ;
+    rdfs:range :DietaryRestriction .
+
+:compositionListComplete a owl:DatatypeProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range xsd:boolean .
+
+:hasIngredient a owl:ObjectProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range :Ingredient ;
+    rdfs:subPropertyOf :hasComponent .
+
+:ingredientListComplete a owl:DatatypeProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range xsd:boolean .
+
+:violatesRestriction a owl:ObjectProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range :DietaryRestriction ;
+    owl:propertyChainAxiom ( :hasSubingredient :violatesRestriction ) .
+
+:Apples a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "apples" ;
+    :compositionListComplete true .
+
+:Beef a :GlutenFreeIngredient,
+        :Meat,
+        owl:NamedIndividual ;
+    rdfs:label "beef" ;
+    :compositionListComplete true ;
+    :violatesRestriction :VeganRestriction,
+        :VegetarianRestriction .
+
+:Broccoli a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "broccoli" ;
+    :compositionListComplete true .
+
+:Carrot a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "carrot" ;
+    :compositionListComplete true .
+
+:Cashew a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "cashew" ;
+    :compositionListComplete true ;
+    :hasAllergen :TreeNutAllergen .
+
+:Celery a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "celery" ;
+    :compositionListComplete true .
+
+:Cereal a owl:Class ;
+    rdfs:subClassOf :Ingredient .
+
+:CherryTomatoes a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "cherry tomatoes" ;
+    :compositionListComplete true .
+
+:Chicken a :GlutenFreeIngredient,
+        :Meat,
+        owl:NamedIndividual ;
+    rdfs:label "chicken" ;
+    :compositionListComplete true ;
+    :violatesRestriction :VeganRestriction,
+        :VegetarianRestriction .
+
+:Cinnamon a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "cinnamon" ;
+    :compositionListComplete true .
+
+:CoconutMilk a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "coconut milk" ;
+    :compositionListComplete true .
+
+:Corn a :Cereal,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "corn" ;
+    :compositionListComplete true .
+
+:CreamCheese a :CompoundIngredient,
+        :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "cream cheese" ;
+    :compositionListComplete true ;
+    :hasSubingredient :MilkIngredient ;
+    :violatesRestriction :VeganRestriction .
+
+:Cumin a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "cumin" ;
+    :compositionListComplete true .
+
+:Hummus a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "hummus" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Chickpeas,
+        :Garlic,
+        :Lemon,
+        :OliveOil,
+        :Tahini .
+
+:KidneyBeans a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "kidney beans" ;
+    :compositionListComplete true .
+
+:Lentils a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "lentils" ;
+    :compositionListComplete true .
+
+:Lime a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "lime" ;
+    :compositionListComplete true .
+
+:Olives a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "olives" ;
+    :compositionListComplete true .
+
+:Paprika a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "paprika" ;
+    :compositionListComplete true .
+
+:Parsley a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "parsley" ;
+    :compositionListComplete true .
+
+:PeanutButter a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "peanut butter" ;
+    :compositionListComplete true ;
+    :hasSubingredient :PeanutIngredient .
+
+:PeanutIngredient a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "peanut" ;
+    :compositionListComplete true ;
+    :hasAllergen :PeanutAllergen .
+
+:PeanutRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Peanut avoidance" .
+
+:Ricotta a :CompoundIngredient,
+        :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "ricotta" ;
+    :compositionListComplete true ;
+    :hasSubingredient :EggIngredient,
+        :MilkIngredient ;
+    :violatesRestriction :VeganRestriction .
+
+:Salmon a :Fish,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "salmon" ;
+    :compositionListComplete true ;
+    :violatesRestriction :VeganRestriction,
+        :VegetarianRestriction .
+
+:SesameSeeds a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "sesame seeds" ;
+    :compositionListComplete true ;
+    :hasSubingredient :SesameIngredient .
+
+:Sugar a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "sugar" ;
+    :compositionListComplete true .
+
+:Tahini a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "tahini" ;
+    :compositionListComplete true ;
+    :hasSubingredient :SesameIngredient .
+
+:TahiniSauce a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "tahini sauce" ;
+    :compositionListComplete true ;
+    :hasSubingredient :SesameIngredient .
+
+:Tofu a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "tofu" ;
+    :compositionListComplete true ;
+    :hasSubingredient :SoybeanIngredient .
+
+:TomatoSauce a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "tomato sauce" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Garlic,
+        :Tomato .
+
+:TreeNutRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Tree-nut avoidance" .
+
+:WheatBread a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat bread" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:WheatDough a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat dough" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:WheatFlatbread a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat flatbread" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:WheatFlour a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat flour" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:WheatNoodles a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat noodles" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:WheatPasta a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat pasta" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:WheatPita a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat pita" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:Yogurt a :CompoundIngredient,
+        :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "yogurt" ;
+    :compositionListComplete true ;
+    :hasSubingredient :MilkIngredient ;
+    :violatesRestriction :VeganRestriction .
+
+:hasSubingredient a owl:ObjectProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range :Ingredient ;
+    rdfs:subPropertyOf :hasComponent ;
+    owl:inverseOf :isSubingredientOf .
+
+:ingredientContainsAllergen a owl:ObjectProperty ;
+    rdfs:domain :Ingredient ;
+    rdfs:range :Allergen ;
+    owl:propertyChainAxiom ( :hasSubingredient :hasAllergen ),
+        ( :hasSubingredient :ingredientContainsAllergen ) .
+
+:Diet a owl:Class .
+
+:EggRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Egg avoidance" .
+
+:Fish a owl:Class ;
+    rdfs:subClassOf :AnimalDerivedIngredient ;
+    owl:disjointWith :DairyProduct,
+        :EggProduct .
+
+:LasagnaSheets a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "lasagna sheets" ;
+    :compositionListComplete true ;
+    :hasSubingredient :EggIngredient,
+        :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:Meat a owl:Class ;
+    rdfs:subClassOf :AnimalDerivedIngredient ;
+    owl:disjointWith :DairyProduct,
+        :EggProduct,
+        :Fish .
+
+:Pesto a :CompoundIngredient,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "pesto" ;
+    :compositionListComplete true ;
+    :hasSubingredient :Basil,
+        :Cashew,
+        :OliveOil,
+        :Parmesan .
+
+:SoybeanRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Soybean avoidance" .
+
+:Basil a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "basil" ;
+    :compositionListComplete true .
+
+:Butter a :CompoundIngredient,
+        :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "butter" ;
+    :compositionListComplete true ;
+    :hasSubingredient :MilkIngredient ;
+    :violatesRestriction :VeganRestriction .
+
+:Chili a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "chili" ;
+    :compositionListComplete true .
+
+:CurrySpices a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "curry spices" ;
+    :compositionListComplete true .
+
+:EggProduct a owl:Class ;
+    rdfs:label "Egg or egg-containing ingredient" ;
+    rdfs:subClassOf :AnimalDerivedIngredient .
+
+:Lemon a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "lemon" ;
+    :compositionListComplete true .
+
+:Lettuce a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "lettuce" ;
+    :compositionListComplete true .
+
+:Mozzarella a :CompoundIngredient,
+        :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "mozzarella" ;
+    :compositionListComplete true ;
+    :hasSubingredient :MilkIngredient ;
+    :violatesRestriction :VeganRestriction .
+
+:Mushrooms a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "mushrooms" ;
+    :compositionListComplete true .
+
+:Parmesan a :CompoundIngredient,
+        :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "parmesan" ;
+    :compositionListComplete true ;
+    :hasSubingredient :MilkIngredient ;
+    :violatesRestriction :VeganRestriction .
+
+:SesameRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Sesame avoidance" .
+
+:SoySauce a :CompoundIngredient,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "soy sauce" ;
+    :compositionListComplete true ;
+    :hasSubingredient :SoybeanIngredient,
+        :Wheat ;
+    :violatesRestriction :GlutenRestriction .
+
+:SoybeanIngredient a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "soybean" ;
+    :compositionListComplete true ;
+    :hasAllergen :SoybeanAllergen .
+
+:VegetableStock a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "vegetable stock" ;
+    :compositionListComplete true .
+
+:EggIngredient a :AnimalDerivedIngredient,
+        :EggProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "egg" ;
+    :compositionListComplete true ;
+    :hasAllergen :EggAllergen ;
+    :violatesRestriction :VeganRestriction .
+
+:AnimalDerivedIngredient a owl:Class ;
+    rdfs:subClassOf :Ingredient .
+
+:Chickpeas a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "chickpeas" ;
+    :compositionListComplete true .
+
+:SesameIngredient a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "sesame" ;
+    :compositionListComplete true ;
+    :hasAllergen :SesameAllergen .
+
+:VegetarianRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Meat and fish restriction" .
+
+:BellPepper a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "bell pepper" ;
+    :compositionListComplete true .
+
+:MilkRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Milk avoidance" .
+
+:PeanutAllergen a :Peanut,
+        owl:NamedIndividual ;
+    rdfs:label "peanut allergen" ;
+    :triggersRestriction :PeanutRestriction .
+
+:Rice a :Cereal,
+        :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "rice" ;
+    :compositionListComplete true .
+
+:TreeNutAllergen a :TreeNut,
+        owl:NamedIndividual ;
+    rdfs:label "tree nut allergen" ;
+    :triggersRestriction :TreeNutRestriction .
+
+:EggAllergen a :Egg,
+        owl:NamedIndividual ;
+    rdfs:label "egg allergen" ;
+    :triggersRestriction :EggRestriction .
+
+:SoybeanAllergen a :Soybean,
+        owl:NamedIndividual ;
+    rdfs:label "soybean allergen" ;
+    :triggersRestriction :SoybeanRestriction .
+
+:Allergen a owl:Class .
+
+:DairyProduct a owl:Class ;
+    rdfs:subClassOf :AnimalDerivedIngredient ;
+    owl:disjointWith :EggProduct .
+
+:SesameAllergen a :Sesame,
+        owl:NamedIndividual ;
+    rdfs:label "sesame allergen" ;
+    :triggersRestriction :SesameRestriction .
+
+:GlutenContainingIngredient a owl:Class ;
+    rdfs:subClassOf :Ingredient .
+
+:MilkIngredient a :DairyProduct,
+        :GlutenFreeIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "milk" ;
+    :compositionListComplete true ;
+    :hasAllergen :MilkAllergen ;
+    :violatesRestriction :VeganRestriction .
+
+:DietaryRestriction a owl:Class .
+
+:MilkAllergen a :Milk,
+        owl:NamedIndividual ;
+    rdfs:label "milk allergen" ;
+    :triggersRestriction :MilkRestriction .
+
+:OliveOil a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "olive oil" ;
+    :compositionListComplete true .
+
+:Garlic a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "garlic" ;
+    :compositionListComplete true .
+
+:Onion a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "onion" ;
+    :compositionListComplete true .
+
+:Tomato a :GlutenFreeIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "tomato" ;
+    :compositionListComplete true .
+
+:conflictsWith a owl:ObjectProperty ;
+    rdfs:domain :Recipe ;
+    rdfs:range :DietaryRestriction ;
+    owl:propertyChainAxiom ( :hasIngredient :violatesRestriction ),
+        ( :containsAllergen :triggersRestriction ) .
+
+:Wheat a :Cereal,
+        :GlutenContainingIngredient,
+        :PlantDerivedIngredient,
+        owl:NamedIndividual ;
+    rdfs:label "wheat" ;
+    :compositionListComplete true ;
+    :violatesRestriction :GlutenRestriction .
+
+:Ingredient a owl:Class ;
+    owl:disjointWith :Recipe .
+
+:GlutenRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Gluten restriction" .
+
+:VeganRestriction a :DietaryRestriction,
+        owl:NamedIndividual ;
+    rdfs:label "Animal-product restriction" .
+
+:CompoundIngredient a owl:Class ;
+    rdfs:subClassOf :Ingredient .
+
+:hasComponent a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:range :Ingredient .
+
+:containsAllergen a owl:ObjectProperty ;
+    rdfs:range :Allergen ;
+    owl:propertyChainAxiom ( :hasIngredient :ingredientContainsAllergen ) .
+
+:PlantDerivedIngredient a owl:Class ;
+    rdfs:subClassOf :Ingredient ;
+    owl:disjointWith :AnimalDerivedIngredient .
+
+:GlutenFreeIngredient a owl:Class ;
+    rdfs:label "Ingredient modeled as free of gluten" ;
+    rdfs:subClassOf :Ingredient ;
+    owl:disjointWith :GlutenContainingIngredient .
+
+:Recipe a owl:Class .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( :Apples :Basil :Beef :BellPepper :Broccoli :Butter :Carrot :Cashew :Celery :CherryTomatoes :Chicken :Chickpeas :Chili :Cinnamon :CoconutMilk :Corn :CreamCheese :Cumin :CurrySpices :EggAllergen :EggIngredient :EggRestriction :Garlic :GlutenFreeDietProfile :GlutenRestriction :Hummus :KidneyBeans :LasagnaSheets :Lemon :Lentils :Lettuce :Lime :MilkAllergen :MilkIngredient :MilkRestriction :Mozzarella :Mushrooms :OliveOil :Olives :Onion :Paprika :Parmesan :Parsley :PeanutAllergen :PeanutButter :PeanutIngredient :PeanutRestriction :Pesto :R01 :R02 :R03 :R04 :R05 :R06 :R07 :R08 :R09 :R10 :R11 :R12 :R13 :R14 :R15 :Rice :Ricotta :Salmon :SesameAllergen :SesameIngredient :SesameRestriction :SesameSeeds :SoySauce :SoybeanAllergen :SoybeanIngredient :SoybeanRestriction :Sugar :Tahini :TahiniSauce :Tofu :Tomato :TomatoSauce :TreeNutAllergen :TreeNutRestriction :VeganDietProfile :VeganRestriction :VegetableStock :VegetarianDietProfile :VegetarianRestriction :Wheat :WheatBread :WheatDough :WheatFlatbread :WheatFlour :WheatNoodles :WheatPasta :WheatPita :Yogurt ) .
+
