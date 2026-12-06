@@ -442,8 +442,7 @@
                     owl:oneOf ( :Carrot :Celery :Lentils :OliveOil :Onion :Tomato :VegetableStock ) ] ;
             owl:onProperty :hasComponent ],
         [ a owl:Restriction ;
-            owl:allValuesFrom [ a owl:Class ;
-                    owl:oneOf [ ] ] ;
+            owl:allValuesFrom owl:Nothing ;
             owl:onProperty :containsAllergen ],
         :Recipe,
         owl:NamedIndividual ;
@@ -461,8 +460,7 @@
             owl:allValuesFrom owl:Nothing ;
             owl:onProperty :conflictsWith ],
         [ a owl:Restriction ;
-            owl:allValuesFrom [ a owl:Class ;
-                    owl:oneOf [ ] ] ;
+            owl:allValuesFrom owl:Nothing ;
             owl:onProperty :containsAllergen ],
         [ a owl:Restriction ;
             owl:allValuesFrom [ a owl:Class ;
@@ -488,8 +486,7 @@
             owl:allValuesFrom owl:Nothing ;
             owl:onProperty :conflictsWith ],
         [ a owl:Restriction ;
-            owl:allValuesFrom [ a owl:Class ;
-                    owl:oneOf [ ] ] ;
+            owl:allValuesFrom owl:Nothing ;
             owl:onProperty :containsAllergen ],
         :Recipe,
         owl:NamedIndividual ;
