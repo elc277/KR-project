@@ -35,4 +35,4 @@ Cross-contamination and medical safety guarantees are outside the project scope.
 
 ## Data provenance
 
-The 15 recipe ingredient lists are curated as project test cases. FoodOn and EU allergen references inform the vocabulary and categories. If external product records are added later, record the product URL, retrieval date, and applicable reuse terms alongside those records.
+The 15 recipe ingredient lists are curated as project test cases. FoodOn and EU allergen references inform the vocabulary and categories.
