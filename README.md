@@ -28,9 +28,9 @@ The ontology and FOL knowledge base encode the same core recipe data and reasoni
 
 ## Reasoning and validation
 
-- The OWL ontology was opened in Protégé and checked with the HermiT reasoner; the reasoner started without reporting an inconsistency.
+- The OWL ontology was opened in Protege and checked with the HermiT reasoner; the reasoner started without reporting an inconsistency.
 - The FOL axioms were checked for satisfiability using an explicit interpretation.
-- An example FOL query, `conflict(r04, tree_nut_restriction)`, was proved from the knowledge base using Prover9. The query is separate from the axiom-only submission file.
+- An example FOL query, `conflict(r04, tree_nut_restriction)`, was proved from the knowledge base using Prover9. 
 
 ## Data and provenance
 
@@ -44,6 +44,6 @@ FoodOn informed the food vocabulary, and EU food-information and allergen refere
 
 ## Opening the files
 
-- Open the Turtle file in Protégé. Select **Reasoner → HermiT** and start the reasoner to inspect inferred classifications.
+- Open the Turtle file in Protege. Select **Reasoner => HermiT** and start the reasoner to inspect inferred classifications.
 - The FOL file is plain-text TPTP syntax and can be viewed in any text editor. To test a query, submit the axioms together with a conjecture to a compatible prover such as Prover9.
 - Open `recipes.csv` in a spreadsheet application or text editor to inspect the source recipe data.
